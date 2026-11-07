@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>调香台 · 嵌入示例</title>
+<style>html,body{margin:0;height:100%}#bench{position:fixed;inset:0}</style>
+<div id="bench"></div>
+<script src="../embed.js"></script>
+<script>
+  // 存档放进你自己的地方，这里用内存代替；真用时换成你的接口
+  let save = null;
+  const storage = { load: () => save, save: text => { save = text; } };
+
+  // 模型也走你自己的后端，Key 留在服务端。这里换成假的，打开就能跑
+  const writer = async ({ user }) => JSON.stringify({ 前: '（你的模型写前调）', 中: '（你的模型写中调）', 尾: '（你的模型写尾调）', pairs: [] });
+
+  TiaoXiang.mount('#bench', {
+    page: 'shelf', storage, writer, seed: 'demo',
+    onEvent: e => console.log('调香台事件', e.type, e),
+  });
+</script>
+</html>

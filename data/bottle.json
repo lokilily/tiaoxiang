@@ -1,0 +1,495 @@
+{
+ "shapes": {
+  "flask": "扁酒壶，肩膀圆，脖子短",
+  "round": "圆肚球瓶",
+  "column": "细长圆柱",
+  "square": "方瓶，棱角干净",
+  "slab": "很薄的扁方瓶，像一块玻璃砖",
+  "hex": "六棱柱",
+  "oct": "八角矮瓶",
+  "bell": "钟形，下宽上窄",
+  "tear": "水滴，下圆上尖",
+  "obelisk": "方尖碑，四棱收尖",
+  "stepped": "三层台阶收上去",
+  "pebble": "矮扁，像河里的卵石",
+  "gourd": "葫芦，两个肚子",
+  "rib": "圆肚竖纹，像南瓜灯的细棱",
+  "tulip": "郁金香杯，六瓣起伏",
+  "twist": "拧过的细柱，斜纹",
+  "pumpkin": "矮胖南瓜",
+  "comma": "歪头的逗号，往一边倾",
+  "carafe": "细颈醒酒瓶",
+  "diamond": "菱形切面，中间最宽",
+  "amphora": "双耳古瓶",
+  "trio": "三个肚子叠起来",
+  "lantern": "六角灯笼，上下有沿",
+  "heart": "扁平的心形",
+  "shell": "扇贝壳",
+  "moon": "弯月",
+  "star5": "五角星",
+  "keyhole": "钥匙孔",
+  "leafy": "一片竖着的叶子"
+ },
+ "caps": {
+  "ball": "小圆球",
+  "pearls": "一串小珍珠",
+  "facet": "切面水晶",
+  "gem": "宝石",
+  "drop": "倒水滴",
+  "bud": "花苞",
+  "rosecap": "一朵玫瑰",
+  "crescent": "月牙",
+  "star": "星星",
+  "heartcap": "小心形",
+  "bow": "蝴蝶结",
+  "leaves": "两片叶子",
+  "shellcap": "小贝壳",
+  "bird": "一只小鸟",
+  "ring": "圆环",
+  "crown": "小皇冠",
+  "mushroom": "蘑菇",
+  "spire": "尖塔",
+  "knot": "绳结",
+  "stack": "几个圆片叠起来",
+  "saturn": "带环的小行星",
+  "atomizer": "老式气囊喷头",
+  "cork": "软木塞",
+  "berry": "一颗浆果",
+  "feather": "羽毛",
+  "tilt": "斜切的圆柱",
+  "butterfly": "蝴蝶",
+  "helix": "螺旋",
+  "cyl": "素净的圆柱",
+  "disc": "扁圆片",
+  "cone": "圆锥"
+ },
+ "tones": {
+  "gold": "金",
+  "rose": "玫瑰金",
+  "silver": "银",
+  "bronze": "古铜",
+  "pearl": "珍珠白瓷",
+  "jade": "玉绿瓷",
+  "coral": "珊瑚瓷",
+  "sky": "天青瓷",
+  "lilac": "淡紫瓷",
+  "ink": "墨色瓷",
+  "wood": "木色",
+  "aqua": "水蓝玻璃",
+  "rosy": "粉玻璃",
+  "amber": "琥珀玻璃",
+  "violet": "紫玻璃",
+  "clear": "透明玻璃",
+  "smoke": "烟灰玻璃"
+ },
+ "accents": [
+  "gold",
+  "rose",
+  "silver",
+  "bronze"
+ ],
+ "papers": {
+  "cream": "奶白",
+  "white": "白",
+  "blush": "浅粉",
+  "mist": "雾蓝",
+  "celadon": "青瓷绿",
+  "lilac": "淡紫",
+  "butter": "奶油黄",
+  "dusk": "暮色灰蓝",
+  "wine": "旧酒红",
+  "pine": "松绿",
+  "sumi": "墨",
+  "coral": "珊瑚",
+  "plum": "李子紫",
+  "moss": "苔绿",
+  "indigo": "靛蓝",
+  "gold": "金",
+  "rose": "玫瑰金",
+  "silver": "银"
+ },
+ "labels": {
+  "tanzaku": {
+   "pap": [
+    "cream",
+    "white",
+    "mist",
+    "celadon",
+    "blush"
+   ],
+   "desc": "竖条短册，字竖排，带小红印"
+  },
+  "bookmark": {
+   "pap": [
+    "lilac",
+    "butter",
+    "blush",
+    "dusk",
+    "wine"
+   ],
+   "desc": "窄书签，字竖排"
+  },
+  "oval": {
+   "pap": [
+    "cream",
+    "white",
+    "mist",
+    "blush",
+    "butter"
+   ],
+   "desc": "椭圆，双线边"
+  },
+  "medal": {
+   "pap": [
+    "cream",
+    "butter",
+    "lilac",
+    "celadon",
+    "dusk",
+    "wine"
+   ],
+   "desc": "圆章，字绕一圈"
+  },
+  "arch": {
+   "pap": [
+    "blush",
+    "cream",
+    "mist",
+    "lilac",
+    "pine"
+   ],
+   "desc": "拱门，顶上一个小图案"
+  },
+  "pharm": {
+   "pap": [
+    "cream",
+    "white",
+    "butter",
+    "celadon"
+   ],
+   "desc": "老药房缺角标"
+  },
+  "glass": {
+   "pap": [
+    "white",
+    "cream"
+   ],
+   "desc": "没有纸，字直接印在玻璃上"
+  },
+  "lab": {
+   "pap": [
+    "white",
+    "cream"
+   ],
+   "desc": "实验室标签，打字机字体"
+  },
+  "ribbon": {
+   "pap": [
+    "blush",
+    "lilac",
+    "mist",
+    "celadon",
+    "butter",
+    "wine"
+   ],
+   "desc": "横幅飘带"
+  },
+  "ticket": {
+   "pap": [
+    "cream",
+    "mist",
+    "butter",
+    "blush",
+    "pine"
+   ],
+   "desc": "车票，有撕线"
+  },
+  "plate": {
+   "pap": [
+    "gold",
+    "rose",
+    "silver"
+   ],
+   "desc": "金属铭牌，两颗铆钉"
+  },
+  "ink": {
+   "pap": [
+    "dusk",
+    "wine",
+    "pine",
+    "sumi"
+   ],
+   "desc": "深色底，四角描线"
+  },
+  "sprig": {
+   "pap": [
+    "white",
+    "cream",
+    "celadon",
+    "blush"
+   ],
+   "desc": "角上一枝手绘小草"
+  },
+  "torn": {
+   "pap": [
+    "white",
+    "cream",
+    "blush",
+    "butter"
+   ],
+   "desc": "撕下来的纸，手写字"
+  },
+  "stamp": {
+   "pap": [
+    "cream",
+    "mist",
+    "blush",
+    "butter",
+    "celadon"
+   ],
+   "desc": "邮票，带邮戳"
+  },
+  "shield": {
+   "pap": [
+    "cream",
+    "lilac",
+    "mist",
+    "wine",
+    "sumi"
+   ],
+   "desc": "盾形纹章"
+  },
+  "scallop": {
+   "pap": [
+    "blush",
+    "white",
+    "lilac",
+    "mist",
+    "butter"
+   ],
+   "desc": "花边贝壳纸"
+  },
+  "wax": {
+   "pap": [
+    "coral",
+    "wine",
+    "plum",
+    "moss",
+    "indigo"
+   ],
+   "desc": "一团火漆"
+  },
+  "fold": {
+   "pap": [
+    "butter",
+    "cream",
+    "blush",
+    "celadon",
+    "mist"
+   ],
+   "desc": "折了一个角的便笺"
+  },
+  "scroll": {
+   "pap": [
+    "cream",
+    "butter",
+    "celadon",
+    "white"
+   ],
+   "desc": "横卷轴"
+  },
+  "phase": {
+   "pap": [
+    "dusk",
+    "indigo",
+    "cream",
+    "lilac",
+    "sumi"
+   ],
+   "desc": "一排月相"
+  },
+  "lattice": {
+   "pap": [
+    "cream",
+    "celadon",
+    "white",
+    "butter",
+    "wine"
+   ],
+   "desc": "格窗纹"
+  },
+  "ruyi": {
+   "pap": [
+    "blush",
+    "mist",
+    "lilac",
+    "celadon",
+    "butter",
+    "plum"
+   ],
+   "desc": "如意云头"
+  },
+  "fan": {
+   "pap": [
+    "cream",
+    "blush",
+    "mist",
+    "celadon",
+    "lilac",
+    "indigo"
+   ],
+   "desc": "一把扇面"
+  },
+  "band": {
+   "pap": [
+    "cream",
+    "wine",
+    "indigo",
+    "moss",
+    "butter",
+    "sumi"
+   ],
+   "desc": "细长腰封"
+  },
+  "redline": {
+   "pap": [
+    "white",
+    "cream"
+   ],
+   "desc": "白纸红线框"
+  },
+  "book": {
+   "pap": [
+    "indigo",
+    "dusk",
+    "pine",
+    "wine",
+    "plum"
+   ],
+   "desc": "小书封面"
+  },
+  "envelope": {
+   "pap": [
+    "cream",
+    "white",
+    "blush",
+    "mist",
+    "butter"
+   ],
+   "desc": "小信封"
+  },
+  "film": {
+   "pap": [
+    "sumi",
+    "dusk",
+    "wine"
+   ],
+   "desc": "一格胶片"
+  },
+  "blotter": {
+   "pap": [
+    "white",
+    "cream",
+    "mist"
+   ],
+   "desc": "试香纸，很窄一条"
+  },
+  "tile": {
+   "pap": [
+    "white"
+   ],
+   "desc": "一块小瓷砖"
+  },
+  "chart": {
+   "pap": [
+    "dusk",
+    "indigo",
+    "sumi",
+    "plum"
+   ],
+   "desc": "星图"
+  },
+  "waves": {
+   "pap": [
+    "mist",
+    "white",
+    "celadon",
+    "indigo"
+   ],
+   "desc": "水波纹"
+  },
+  "receipt": {
+   "pap": [
+    "white"
+   ],
+   "desc": "小票，齿边"
+  },
+  "vellum": {
+   "pap": [
+    "white",
+    "mist",
+    "blush",
+    "lilac"
+   ],
+   "desc": "半透明硫酸纸"
+  },
+  "pressed": {
+   "pap": [
+    "white",
+    "cream",
+    "blush",
+    "mist"
+   ],
+   "desc": "夹了干花的半透明纸"
+  },
+  "hang": {
+   "pap": [
+    "cream",
+    "butter",
+    "blush",
+    "mist",
+    "white"
+   ],
+   "desc": "竖吊牌，系在瓶颈上"
+  },
+  "hangw": {
+   "pap": [
+    "cream",
+    "white",
+    "lilac",
+    "celadon",
+    "butter",
+    "dusk"
+   ],
+   "desc": "横吊牌，系在瓶颈上"
+  },
+  "hangr": {
+   "pap": [
+    "dusk",
+    "cream",
+    "blush",
+    "mist",
+    "sumi"
+   ],
+   "desc": "圆吊牌，系在瓶颈上"
+  },
+  "hangs": {
+   "pap": [
+    "lilac",
+    "blush",
+    "butter",
+    "mist",
+    "celadon"
+   ],
+   "desc": "花边吊牌，系在瓶颈上"
+  }
+ },
+ "decos": {
+  "ribbon": "丝带",
+  "chain": "链子",
+  "band": "金属箍",
+  "foot": "瓶足",
+  "cage": "金属笼",
+  "handles": "提手"
+ }
+}
