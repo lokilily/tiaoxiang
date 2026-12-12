@@ -18,9 +18,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SAVE = process.env.SAVE_FILE || join(ROOT, 'save.json');
 const PORT = +(process.env.PORT || 8787);
 
+// 一次只写一份：连着存几回时（比如第一次摆示范瓶）不会互相抢同一个临时文件
+let saving = Promise.resolve();
 const storage = {
   load: () => (existsSync(SAVE) ? readFileSync(SAVE, 'utf8') : null),
-  async save(text) { await writeFile(SAVE + '.tmp', text); await rename(SAVE + '.tmp', SAVE); },
+  save(text) {
+    saving = saving.catch(() => {}).then(async () => { await writeFile(SAVE + '.tmp', text); await rename(SAVE + '.tmp', SAVE); });
+    return saving;
+  },
 };
 
 // 想换别家就改这里，或者换成你自己的函数：async ({ system, user, signal }) => string

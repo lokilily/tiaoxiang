@@ -1,15 +1,20 @@
 # 调香台
 
-一个很能玩的调香游戏：转盘上 315 味料，一滴一滴调，闻它的前中尾，封进一只自己挑的瓶子，摆上 3D 展柜，每喷一下都记下来。
+一个很能玩的调香游戏：转盘上 315 味料，一滴一滴调，闻它的前中尾，封进一只自己挑的瓶子，摆上架子，每喷一下都记下来。
 
-纯静态，没有依赖，不用构建。可以单独玩，也可以嵌进你自己的前端。
+有两种样子，后端是同一个：
+
+- **原生版（iOS）**：照真东西做的。玻璃会折光，料滴进烧杯会散开、翻滚，按下瓶盖喷出一团雾打在试香纸上，315 味料每一味都画了图。白天是白墙白板，夜里是黑墙和灯带。见下面的 [原生版](#原生版ios)。
+- **网页版**：纯静态，没有依赖，不用构建。可以单独玩，也可以嵌进你自己的前端。
 
 <p>
-<img src="docs/shots/shelf-night.jpg" width="24%" alt="夜里的展柜">
+<img src="docs/shots/shelf-night.jpg" width="24%" alt="夜里的香水架">
 <img src="docs/shots/make.jpg" width="24%" alt="制香台">
 <img src="docs/shots/smell.jpg" width="24%" alt="闻一下">
 <img src="docs/shots/seal.jpg" width="24%" alt="封瓶">
 </p>
+
+上面是原生版。网页版的样子在 [docs/shots/web/](docs/shots/web/)。
 
 ## 有多少东西可以玩
 
@@ -22,10 +27,10 @@
 | **隐藏配方** | 5 个，闻出来有自己的名字 |
 | **瓶身** | 29 种，有心形、月亮、五角星、钥匙孔、南瓜…… |
 | **瓶盖** | 31 种造型 × 17 种材质颜色 × 4 种金属色：切面水晶、小皇冠、一只小鸟、羽毛、带环的小行星…… |
-| **配饰** | 6 种：丝带、链子、金属箍、瓶足、金属笼、提手，也可以不要 |
-| **标签** | 40 种款式 × 18 种纸色，能搭出 174 种：封蜡、吊牌、票根、小票、书签…… |
-| **一只瓶子的样子** | 60,520,680 种（按每种瓶身实际能用的配饰算准的） |
-| **液体颜色** | 不是选的，由配方里最重的两味决定，上下渐变 |
+| **标签** | 原生版 6 种，照真香水的签做：奶白小签、黑纸银框、金箔小章、椭圆铜版画（把最重的那味料刻成一小幅画）、直接印在玻璃上、细金绳挂的花边牌。网页版 40 种款式 × 18 种纸色，能搭出 174 种 |
+| **配饰** | 网页版 6 种：丝带、链子、金属箍、瓶足、金属笼、提手，也可以不要。原生版没有配饰 |
+| **一只瓶子的样子** | 网页版 60,520,680 种（按每种瓶身实际能用的配饰算准的） |
+| **液体颜色** | 不是选的，由配方里最重的两味决定 |
 | **架子** | 6 面 × 每面 28 格 = 168 格，名字都能改，放不下的进不限量的库房 |
 
 ## 怎么玩
@@ -46,7 +51,7 @@
 
 **喷。** 一瓶 100 下，液面真的会降。喷上身按真实时间走，从前调走到尾调，到了下一段会告诉你。每一下留一格，可以写当时在做什么。用完了留下空瓶。
 
-**摆。** 六面架子转着看。瓶子可以收进库房，从库房挑一瓶、点一格放上去，格子里有瓶就换下来。库房和架子都能搜名字和记下的话。没有哪两瓶配方是一样的。
+**摆。** 网页版是六面架子转着看，原生版是一面墙上的短层板，点左上角的名字换一面。瓶子可以收进库房，从库房挑一瓶、点一格放上去，格子里有瓶就换下来。库房和架子都能搜名字和记下的话。没有哪两瓶配方是一样的。
 
 ## 跑起来
 
@@ -63,6 +68,53 @@ python3 -m http.server 8000
 ```bash
 npm test
 ```
+
+## 原生版（iOS）
+
+在 `ios/`，是一个 Swift 包，仓库根目录的 `Package.swift` 就是它。要 iOS 26.1 以上，只做了竖屏 iPhone。
+
+它不自带存档，跟网页版用同一个后端：先把 [`examples/node-server.mjs`](examples/node-server.mjs) 跑起来（或者你自己的服务器，照它接 `src/core.js`），页面走 `/api/tiaoxiang/*`。
+
+```bash
+node examples/node-server.mjs
+```
+
+在 Xcode 里加这个包（File › Add Package Dependencies，填这个仓库的地址），然后：
+
+```swift
+import TiaoXiang
+
+let o = TiaoXiang.Options(server: URL(string: "http://localhost:8787")!)
+TiaoXiang.open(.shelf, options: o)       // 香水架
+TiaoXiang.open(.bench, options: o)       // 制香台
+TiaoXiang.open(.bottle(3), options: o)   // 直接走到 3 号瓶跟前
+```
+
+页面盖满屏，从屏幕左边缘往右划一层一层退，退到底就关。白天夜里跟着系统。
+
+`Options` 里能改的：
+
+| | 默认 | |
+|---|---|---|
+| `server` | | 后端地址 |
+| `path` | `/api/tiaoxiang/` | 路由前缀 |
+| `headers` | 空 | 每个请求都带上，鉴权用 |
+| `partner` | `他` | 点开一瓶，旁边两条试香纸，一条「我」、一条写这个。喷在这条上，记录里是 `meta.on = "him"` |
+| `signature` | `TOI` | 瓶签上 PAR 后面的名字 |
+| `brand` | `HEIMA` | 瓶签顶上那一行小字 |
+
+还有几样：
+
+- `TiaoXiang.makeViewController(_:options:)`：自己摆的时候用，要盖满屏。
+- `TiaoXiang.thumbnail(bottle:night:options:)`：一瓶的小图，透明底 PNG，聊天卡、信箱这种地方用。
+- `TiaoXiang.onReport`：关页时给一份帧数（总帧数、超过 20 毫秒的帧、显卡每帧耗时）。
+- `TiaoXiang.onUnauthorized`：后端回 401 时页面会自己关掉，然后叫它。
+
+原生版里不能给喷的每一下写字。要写的话从后端调 `note`（比如让你的 AI 来写），页面上会显示出来。
+
+示例 App 在 [`ios/Example/`](ios/Example/)：打开 `TiaoXiangDemo.xcodeproj` 直接跑，默认连 `http://localhost:8787`，别的地址在 Scheme 的环境变量里加 `TIAOXIANG_URL`。改了 `project.yml` 用 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 重新生成。
+
+包里带了全部的图（瓶身、瓶盖、315 味料、墙和台面，约 27MB）和两套字体（约 14MB），装进 App 大约多 41MB。液体和喷雾是手机上当场用 Metal 算的。
 
 ## 闻的文字用哪个模型
 
@@ -129,4 +181,4 @@ npm test
 
 ## 协议
 
-代码和数据是 [MIT](LICENSE)。three.js 和字体各有各的协议，见 [NOTICE](NOTICE) 和 `licenses/`：字体是 SIL OFL 1.1，只能和软件一起分发，不能单独卖。
+代码、数据和原生版的图都是 [MIT](LICENSE)。three.js 和字体各有各的协议，见 [NOTICE](NOTICE) 和 `licenses/`：字体是 SIL OFL 1.1，只能和软件一起分发，不能单独卖。

@@ -1,0 +1,23 @@
+name: TiaoXiangDemo
+options: { bundleIdPrefix: org.example }
+packages:
+  TiaoXiang: { path: ../.. }
+targets:
+  TiaoXiangDemo:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.1"
+    sources: [Sources]
+    dependencies: [{ package: TiaoXiang }]
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: 调香台
+        UILaunchScreen: {}
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.example.tiaoxiang-demo
+      TARGETED_DEVICE_FAMILY: "1"
+      SWIFT_VERSION: "5.0"

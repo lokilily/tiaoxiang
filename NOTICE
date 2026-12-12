@@ -8,4 +8,9 @@ fonts/shserif/             由 Adobe 思源宋体（Source Han Serif CN）改出
 fonts/longcang/            龙藏体（Long Cang）切片，SIL OFL 1.1，licenses/OFL-long-cang.txt
 fonts/cormorant/           Cormorant Garamond，SIL OFL 1.1，licenses/OFL-cormorant.txt
 
+原生版（ios/）用的两套字：
+ios/.../Fonts/xjsong.ttf   XJ Song，思源屏显臻宋（chncwk 由思源宋体改出来的版本）的切片合成一整份，
+                           改了内部名字，SIL OFL 1.1，licenses/OFL-xjsong.txt
+ios/.../Fonts/fraunces.ttf Fraunces，SIL OFL 1.1，licenses/OFL-fraunces.txt
+
 字体只能和软件一起分发，不能单独卖，这是 OFL 的要求，MIT 管不到字体。
